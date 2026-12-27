@@ -86,7 +86,7 @@ is pinned in `mise.toml` at the repo root (mise and CI read it).
 expects), which `make init` passes for `ENV` with
 `-reconfigure` (`.terraform/` is shared, so switching environment must never offer a
 migration). Each environment's state lives in its own landing zone's state account
-(`stlzstatedev02d6` for dev), Entra ID auth only — shared keys are off, so whoever
+(`stlzstatedevcbe0` for dev), Entra ID auth only — shared keys are off, so whoever
 runs Terraform needs Storage Blob Data Contributor there. Only dev has a
 backend file so far; `make plan ENV=stg` fails until one exists, which is the point.
 PR CI validates with `init -backend=false`, as does `make validate`.
