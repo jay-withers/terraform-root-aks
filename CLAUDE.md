@@ -95,11 +95,11 @@ PR CI validates with `init -backend=false`, as does `make validate`.
 `terraform/**` plans dev through `workflows`' `terraform-deploy.yml` in the `dev`
 GitHub environment, as the vended identity (`uai-aks-dev`, via the landing zone's
 `environment-dev` federated credential; github-repos' `pipeline_environments` sets
-the variables). A plan with changes opens a `terraform-pending` issue, and the user
+the variables and secrets). A plan with changes opens a `terraform-pending` issue, and the user
 applies it with Actions → cd-terraform → Run workflow. Never dispatch it yourself.
 `schedule-drift` plans nightly and records an `OpsEvents_CL` row. `make apply`
 stays as break-glass. A local plan needs `TF_VAR_key_vault_administrator_object_ids`
-and `TF_VAR_administrator_object_id` exported (`gh variable list --env dev`).
+and `TF_VAR_administrator_object_id` exported: CI reads both from `dev` secrets.
 
 **Never grant to `data.azurerm_client_config.current.object_id`.** In CD that is the
 pipeline identity and locally it is you, so every apply would move the grant. The

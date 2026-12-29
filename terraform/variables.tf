@@ -213,13 +213,14 @@ variable "workload_key_vault_enabled" {
 }
 
 variable "key_vault_administrator_object_ids" {
-  description = "Entra object IDs granted \"Key Vault Secrets Officer\" on both vaults alongside the pipeline identity, so the operator can read the jump box password and manage secrets. Set by github-repos on the `dev` environment as TF_VAR_KEY_VAULT_ADMINISTRATOR_OBJECT_IDS; a local plan needs it exported (`gh variable list --env dev`). No default, so a missing value fails the plan rather than dropping the grant."
+  description = "Entra object IDs granted \"Key Vault Secrets Officer\" on both vaults alongside the pipeline identity, so the operator can read the jump box password and manage secrets. Set by github-repos as the TF_VAR_KEY_VAULT_ADMINISTRATOR_OBJECT_IDS secret on the `dev` environment; a local plan needs it exported. No default, so a missing value fails the plan rather than dropping the grant."
   type        = list(string)
 }
 
 variable "administrator_object_id" {
-  description = "The operator's Entra object ID, granted read access to Loki's log store for when Grafana itself is broken. Set by github-repos on the `dev` environment as TF_VAR_ADMINISTRATOR_OBJECT_ID."
+  description = "The operator's Entra object ID, granted read access to Loki's log store for when Grafana itself is broken. Set by github-repos as the TF_VAR_ADMINISTRATOR_OBJECT_ID secret on the `dev` environment."
   type        = string
+  sensitive   = true
 }
 
 variable "workload_key_vault_secrets_users" {

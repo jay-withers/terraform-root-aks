@@ -102,7 +102,8 @@ All four run in the `dev` environment as the vended identity.
 
 A local `make plan` needs `az login` with Storage Blob Data Contributor on the landing
 zone's state account (`stlzstatedevcbe0`), plus `TF_VAR_key_vault_administrator_object_ids`
-and `TF_VAR_administrator_object_id` exported (`gh variable list --env dev` shows them).
+and `TF_VAR_administrator_object_id` exported. CI reads both from
+secrets on `dev`, which GitHub doesn't show again.
 Only dev has a backend file, so `ENV=stg` or `prd` fails until one exists.
 
 ## Pull request checks
